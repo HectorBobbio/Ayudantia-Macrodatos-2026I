@@ -2,7 +2,7 @@ import org.apache.spark.ml.clustering.KMeans
 import org.apache.spark.ml.feature.VectorAssembler
 import org.apache.spark.sql.types.DoubleType
 
-println("\n>>> [SPARK SCRIPT] Iniciando proceso de Machine Learning...")
+println("\n>>> [SPARK SCRIPT] Iniciando")
 
 // 1. Cargar datos desde HDFS
 val dfRaw = spark.read.option("header", "true").csv("hdfs:///ejemplo-scala/clientes_ecommerce.csv")
