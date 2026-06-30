@@ -1,1 +1,1 @@
-"# Ayudant¡a: Macrodatos 2026-I" 
+# Ayudantia: Macrodatos 2026-I
