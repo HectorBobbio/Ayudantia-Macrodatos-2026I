@@ -40,9 +40,6 @@ model.clusterCenters.foreach(c => println(f"  (${c(0)}%.2f, ${c(1)}%.2f)"))
 
 // 4) Quality + sizes
 val preds = model.transform(features)
-val silhouette = new ClusteringEvaluator().evaluate(preds)
-println(f"\nSilhouette score: $silhouette%.3f")
-
 println("\nPoints per predicted cluster:")
 preds.groupBy("prediction").count().orderBy("prediction").show()
 
