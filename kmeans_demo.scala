@@ -7,7 +7,7 @@ import org.apache.spark.ml.feature.VectorAssembler
 import org.apache.spark.ml.clustering.KMeans
 import org.apache.spark.ml.evaluation.ClusteringEvaluator
 
-val path = "points.csv"       // change to a full path if needed
+val path = "hdfs:///ejemplo-scala/points.csv"       // change to a full path if needed
 val numPartitions = 8         // partitions = units of parallel work
 
 // 1) Load the CSV
