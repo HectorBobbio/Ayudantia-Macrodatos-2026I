@@ -46,8 +46,3 @@ preds.groupBy("prediction").count().orderBy("prediction").show()
 println("True cluster vs predicted cluster:")
 preds.groupBy("true_cluster").pivot("prediction").count().orderBy("true_cluster").show()
 
-// 5) Show the distribution: rows handled by each partition
-println("Rows per partition:")
-preds.groupBy(spark_partition_id().as("partition")).count().orderBy("partition").show()
-
-println("Open http://localhost:4040 (Spark UI) to see the jobs, stages and tasks.")
