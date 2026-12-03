@@ -18,7 +18,7 @@ val data = spark.read
   .repartition(numPartitions)
   .cache()
 
-println(s"Rows: ${data.count()}  |  Partitions: ${data.rdd.getNumPartitions}")
+println(s"Filas: ${data.count()}  |  Particiones: ${data.rdd.getNumPartitions}")
 data.show(5)
 
 // 2) Feature vector
@@ -33,16 +33,16 @@ features.count()
 val t0 = System.nanoTime()
 val model = new KMeans().setK(4).setSeed(1L).setMaxIter(20).fit(features)
 val secs = (System.nanoTime() - t0) / 1e9
-println(f"\nK-Means trained in $secs%.2f s")
+println(f"\nK-Means entrenado en $secs%.2f s")
 
-println("\nCluster centers (true ones: (0,0) (8,8) (0,10) (10,-2)):")
+println("\nLos clusters reales estan alrededor del (0,0) (6,6) (0,8) (9,1):")
 model.clusterCenters.foreach(c => println(f"  (${c(0)}%.2f, ${c(1)}%.2f)"))
 
 // 4) Quality + sizes
 val preds = model.transform(features)
-println("\nPoints per predicted cluster:")
+println("\nPuntos por cluster hallado:")
 preds.groupBy("prediction").count().orderBy("prediction").show()
 
-println("True cluster vs predicted cluster:")
-preds.groupBy("true_cluster").pivot("prediction").count().orderBy("true_cluster").show()
+println("Grupo original vs cluster encontrado por K-Means:")
+preds.groupBy("true_group").pivot("prediction").count().orderBy("true_group").show()
 
